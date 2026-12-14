@@ -46,7 +46,7 @@ Apply source confidence when calculating the Backlink Health Score (0-100):
 | Referring domain count | 20% | DataForSEO > CC in-degree |
 | Domain quality distribution | 20% | DataForSEO only |
 | Anchor text naturalness | 15% | DataForSEO > Bing anchors |
-| Toxic link ratio | 20% | DataForSEO > verify crawler |
+| Toxic link ratio | 20% | DataForSEO only |
 | Link velocity trend | 10% | DataForSEO only (free sources lack this) |
 | Follow/nofollow ratio | 5% | DataForSEO > Bing link details |
 | Geographic relevance | 10% | DataForSEO > Bing country data |
