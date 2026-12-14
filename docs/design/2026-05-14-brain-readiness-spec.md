@@ -75,7 +75,7 @@ These close the gaps observed on 2026-05-13. Without them, every new client vaul
   | `niche` | strategy framework, seasonal playbook | `AI SEO toolkit` |
   | `owner` / `author_byline` | E-E-A-T author signals | `AGRICI DANIEL` |
   | `monetization_model` | overlay selection | `open-source` / `saas` / `affiliate` |
-  | `primary_competitors[]` (3–5) | competitors entity, competitor-pages | `Ahrefs, Semrush, SurferSEO` |
+  | `primary_competitors[]` (3 to 5) | competitors entity, competitor-pages | `Competitor A, Competitor B, Competitor C` |
   | `target_persona` (1–2 lines) | sxo + content | `SEO practitioners adopting Claude Code` |
   | `locale` + `timezone` | hreflang, date stamping | `en-US, America/Los_Angeles` |
   | `measurement_access[]` (checkboxes) | integration gating | `GSC ✓, GA4 ✓, DataForSEO ✗` |
@@ -240,7 +240,7 @@ Verified 2026-05-18: R8 is now wired at every launch-blocking point. `scaffoldCl
     - **All required present** → run normally.
     - **Required missing** → skip with `status: 'skipped'`, `skip_reason: 'no DataForSEO'`.
     - **Optional missing** → run in degraded mode, stamp `data_sources: ['model_estimate']`, `confidence: 'low'` in artifact frontmatter.
-  - The office UI shows, before "build brain" is clicked: `12 specialists · 9 ready · 3 will skip (DataForSEO, Moz)`.
+  - The office UI shows, before "build brain" is clicked: `12 specialists · 9 ready · 3 will skip (DataForSEO, Google)`.
 - **Owner.** `src/lib/specialists/_lib/registry.ts` (declarations), `src/lib/orchestrator/dispatch.ts` (gating), `src/app/(office)/...` (UI).
 - **Acceptance.** Test: dispatch with DataForSEO unset; assert `keyword-researcher` result is `status: 'skipped'` OR `confidence: 'low'` + `data_sources: ['model_estimate']`. Never silently `succeeded` + `confidence: 'high'`.
 

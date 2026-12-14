@@ -22,7 +22,7 @@ Snapshot of [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo
 
 | Path | What we use |
 | --- | --- |
-| `scripts/` | 32 Python scripts for fetching, parsing, auditing. Vendored and invoked via `child_process.spawn` from `src/lib/integrations/python.ts`. |
+| `scripts/` | 31 Python scripts for fetching, parsing, auditing. Vendored and invoked via `child_process.spawn` from `src/lib/integrations/python.ts`. |
 | `skills/` | 25 skill `SKILL.md` files. Prompt logic is ported to TS specialist modules in `src/lib/specialists/`. The originals remain here as reference. |
 | `agents/` | 18 subagent definitions. Used as reference when porting; the runtime specialists in TS replace them. |
 

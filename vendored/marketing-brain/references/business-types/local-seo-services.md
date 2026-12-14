@@ -122,7 +122,7 @@ The Dual Surface Scorecard for local services tracks:
 - **GSC impressions + clicks** for service-page + location-page URLs.
 - **GBP insights** — profile views, search vs maps, photo views, post
   views, Q&A engagement.
-- **Citation count + NAP consistency** (BrightLocal-style audit; can
+- **Citation count + NAP consistency** (citation audit; can
   be done manually monthly for small geographies).
 
 ### Revenue (the business half)

@@ -5,7 +5,7 @@ description: >
   auditing via API, review intelligence across Google/Tripadvisor/Trustpilot,
   cross-platform NAP verification (Google/Bing/Apple/OSM), competitor
   radius mapping, and LocalBusiness schema generation from API data.
-  Three-tier capability: free (Overpass + Geoapify), DataForSEO (full
+  Three-tier capability: free (Overpass + Nominatim), DataForSEO (full
   intelligence), DataForSEO + Google (maximum coverage). Use when user
   says "maps", "geo-grid", "rank tracking", "GBP audit", "review
   velocity", "competitor radius", "maps analysis", "local rank
@@ -52,7 +52,7 @@ Before any analysis, detect the available capability tier:
 
 ### Tier 0 (Free)
 **Detection:** DataForSEO MCP tools NOT available.
-**Capabilities:** Overpass API competitor discovery, Geoapify POI search, Nominatim geocoding, static GBP checklist, schema generation, cross-platform NAP guidance.
+**Capabilities:** Overpass API competitor discovery, Nominatim geocoding, static GBP checklist, schema generation, cross-platform NAP guidance.
 **Load:** `references/maps-free-apis.md`
 
 ### Tier 1 (DataForSEO)
@@ -212,7 +212,7 @@ Generate LocalBusiness JSON-LD markup from collected data.
 
 Load on-demand as needed (do NOT load all at startup):
 - `references/maps-api-endpoints.md`: DataForSEO endpoint details, params, costs
-- `references/maps-free-apis.md`: Overpass, Geoapify, Nominatim query templates
+- `references/maps-free-apis.md`: Overpass and Nominatim query templates
 - `references/maps-geo-grid.md`: Grid algorithm, SoLV formula, heatmap rendering
 - `references/maps-gbp-checklist.md`: 25-field GBP audit with industry weights
 - `references/local-seo-signals.md`: Ranking factors, review benchmarks (shared)

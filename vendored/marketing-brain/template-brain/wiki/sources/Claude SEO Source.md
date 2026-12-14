@@ -38,7 +38,7 @@ aliases:
 - Crawls a site (up to 500 pages) respecting `robots.txt`.
 - Detects business type and dispatches specialist sub-agents: `seo-technical`, `seo-content`, `seo-schema`, `seo-sitemap`, `seo-performance`, `seo-visual`, `seo-geo`, `seo-local`, `seo-google`, `seo-backlinks`, `seo-dataforseo`.
 - Aggregates an SEO Health Score (0-100) and a prioritized action plan (Critical / High / Medium / Low).
-- Optionally enriches with live data: DataForSEO MCP (SERP, keyword, backlinks), Google Search Console (indexation, search performance), Google PageSpeed Insights / CrUX (Core Web Vitals field data), Moz / Bing Webmaster (backlinks).
+- Optionally enriches with live data: DataForSEO MCP (SERP, keyword, backlinks), Google Search Console (indexation, search performance), Google PageSpeed Insights / CrUX (Core Web Vitals field data), Bing Webmaster (backlinks).
 
 ## How {{client_name}} Uses It
 

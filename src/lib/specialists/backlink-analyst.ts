@@ -57,7 +57,7 @@ The data block is parsed and removed before the note is rendered, so do NOT add 
 ## Voice and constraints
 
 - Be terse, evidence-led. Quote exact numbers and anchor strings.
-- Never invent metrics. If the payload lacks DA, do not estimate DA.
+- Never invent metrics. If the payload lacks domain rank, do not estimate it.
 - Never promise ranking or traffic gains.
 - When the source is degraded or none, the report's tone is "here is what you can do today, and here is what unlocks once you add a key" — not apologetic, not speculative.
 - Do NOT include a closing summary, sign-off, or call to action — the report ends after the structured findings block.`;
@@ -150,7 +150,7 @@ const backlinkAnalyst: Specialist<Input> = {
   id: "backlink-analyst",
   name: "Backlink Analyst",
   description:
-    "Audits backlink profile via DataForSEO/Moz/Bing with graceful degradation; covers DA, anchors, and toxic signals.",
+    "Audits backlink profile via DataForSEO/Bing with graceful degradation; covers domain rank, anchors, and toxic signals.",
   desk: "desk.backlink-analyst",
   inputSchema: InputSchema,
   async execute(ctx) {

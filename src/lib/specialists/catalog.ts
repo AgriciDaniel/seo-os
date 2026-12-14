@@ -207,7 +207,7 @@ const SPECIALIST_DEFINITIONS: SpecialistDefinition[] = [
     id: "backlink-analyst",
     name: "Backlink Analyst",
     blurb:
-      "DA, anchor text distribution, toxic-link detection. Falls back DataForSEO → Bing.",
+      "Domain rank, anchor text distribution, toxic-link detection. Falls back DataForSEO → Bing.",
     status: "ready",
     uses: ["dataforseo", "bing"],
   },
