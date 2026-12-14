@@ -1,10 +1,10 @@
 ---
 name: seo-backlinks
-description: "Backlink profile analysis: referring domains, anchor text distribution, toxic link detection, competitor gap analysis. Works with free APIs (Moz, Bing Webmaster, Common Crawl) and DataForSEO extension. Use when user says backlinks, link profile, referring domains, anchor text, toxic links, link gap, link building, disavow, or backlink audit."
+description: "Backlink profile analysis: referring domains, anchor text distribution, toxic link detection, competitor gap analysis. Works with free APIs (Bing Webmaster, Common Crawl) and DataForSEO extension. Use when user says backlinks, link profile, referring domains, anchor text, toxic links, link gap, link building, disavow, or backlink audit."
 user-invokable: true
 argument-hint: "<url>"
 license: MIT
-compatibility: "Free: Common Crawl + verify always available. Optional: Moz API, Bing Webmaster (free signup). Premium: DataForSEO extension."
+compatibility: "Free: Common Crawl + verify always available. Optional: Bing Webmaster (free signup). Premium: DataForSEO extension."
 metadata:
   author: AgriciDaniel
   version: "1.9.9"
@@ -18,16 +18,15 @@ metadata:
 Before analysis, detect available data sources:
 
 1. **DataForSEO MCP** (premium): Check if `dataforseo_backlinks_summary` tool is available
-2. **Moz API** (free signup): `python scripts/backlinks_auth.py --check moz --json`
-3. **Bing Webmaster** (free signup): `python scripts/backlinks_auth.py --check bing --json`
-4. **Common Crawl** (always available): Domain-level graph with PageRank
-5. **Verification Crawler** (always available): Checks if known backlinks still exist
+2. **Bing Webmaster** (free signup): `python scripts/backlinks_auth.py --check bing --json`
+3. **Common Crawl** (always available): Domain-level graph with PageRank
+4. **Verification Crawler** (always available): Checks if known backlinks still exist
 
 Run `python scripts/backlinks_auth.py --check --json` to detect all sources at once.
 
 If no sources are configured beyond the always-available tier:
 - Still produce a report using Common Crawl domain metrics
-- Suggest: "Run `/seo backlinks setup` to add free Moz and Bing API keys for richer data"
+- Suggest: "Run `/seo backlinks setup` to add a free Bing Webmaster API key, or install the DataForSEO extension, for richer data"
 
 ## Quick Reference
 
@@ -48,8 +47,6 @@ Produce all 7 sections below. Each section lists data sources in preference orde
 
 **DataForSEO:** `dataforseo_backlinks_summary` → total backlinks, referring domains, domain rank, follow ratio, trend.
 
-**Moz API:** `python scripts/moz_api.py metrics <url> --json` → Domain Authority, Page Authority, Spam Score, linking root domains, external links.
-
 **Common Crawl:** `python scripts/commoncrawl_graph.py <domain> --json` → in-degree (referring domain count), PageRank, harmonic centrality.
 
 **Scoring:**
@@ -64,8 +61,6 @@ Produce all 7 sections below. Each section lists data sources in preference orde
 ### 2. Anchor Text Distribution
 
 **DataForSEO:** `dataforseo_backlinks_anchors`
-
-**Moz API:** `python scripts/moz_api.py anchors <url> --json`
 
 **Bing Webmaster:** `python scripts/bing_webmaster.py links <url> --json` (extract anchor text from link details)
 
@@ -86,8 +81,6 @@ Flag if exact-match anchors exceed 15% -- this is a Google Penguin risk signal.
 
 **DataForSEO:** `dataforseo_backlinks_referring_domains`
 
-**Moz API:** `python scripts/moz_api.py domains <url> --json` → domains with DA scores
-
 **Common Crawl:** `python scripts/commoncrawl_graph.py <domain> --json` → top referring domains (domain-level, no authority scores)
 
 Analyze:
@@ -99,8 +92,6 @@ Analyze:
 ### 4. Toxic Link Detection
 
 **DataForSEO:** `dataforseo_backlinks_bulk_spam_score` + toxic patterns from reference
-
-**Moz API:** Spam Score from `python scripts/moz_api.py metrics <url> --json` (1-17% scale, >11% = high risk)
 
 **Verification Crawler:** `python scripts/verify_backlinks.py --target <url> --links <file> --json` (verify suspicious links still exist)
 
@@ -124,8 +115,6 @@ Load `references/backlink-quality.md` for the full 30 toxic patterns and disavow
 
 **DataForSEO:** `dataforseo_backlinks_backlinks` with target type "page"
 
-**Moz API:** `python scripts/moz_api.py pages <domain> --json`
-
 Find:
 - Which pages attract the most backlinks
 - Pages with high-authority links (link magnets)
@@ -138,13 +127,11 @@ Find:
 
 **Bing Webmaster (unique!):** `python scripts/bing_webmaster.py compare <url1> <url2> --json` — the only free tool with built-in competitor comparison
 
-**Moz API:** Compare DA/PA between domains via `python scripts/moz_api.py metrics <url> --json` for each
-
 Output:
 - Domains linking to competitor but NOT to target = link building opportunities
 - Domains linking to both = validate existing relationships
 - Domains linking only to target = competitive advantage
-- Top 20 link building opportunities with domain authority
+- Top 20 link building opportunities, ranked by DataForSEO domain rank
 
 ### 7. New and Lost Backlinks
 
@@ -165,10 +152,10 @@ Calculate a 0-100 score. When mixing sources, apply confidence weighting:
 
 | Factor | Weight | Sources (preference order) | Confidence |
 |--------|--------|---------------------------|------------|
-| Referring domain count | 20% | DataForSEO > Moz > CC in-degree | 1.0 / 0.85 / 0.50 |
-| Domain quality distribution | 20% | DataForSEO > Moz DA distribution | 1.0 / 0.85 |
-| Anchor text naturalness | 15% | DataForSEO > Moz > Bing anchors | 1.0 / 0.85 / 0.70 |
-| Toxic link ratio | 20% | DataForSEO > Moz spam score | 1.0 / 0.85 |
+| Referring domain count | 20% | DataForSEO > CC in-degree | 1.0 / 0.50 |
+| Domain quality distribution | 20% | DataForSEO only | 1.0 |
+| Anchor text naturalness | 15% | DataForSEO > Bing anchors | 1.0 / 0.70 |
+| Toxic link ratio | 20% | DataForSEO only | 1.0 |
 | Link velocity trend | 10% | DataForSEO only | 1.0 |
 | Follow/nofollow ratio | 5% | DataForSEO > Bing details | 1.0 / 0.70 |
 | Geographic relevance | 10% | DataForSEO > Bing country | 1.0 / 0.70 |
@@ -180,7 +167,7 @@ Calculate a 0-100 score. When mixing sources, apply confidence weighting:
   Backlink Health Score: INSUFFICIENT DATA (X/7 factors scored)
   ```
   Show individual factor scores that ARE available with their source and confidence.
-  Recommend: "Configure Moz API (free) for a scoreable profile. Run `/seo backlinks setup`"
+  Recommend: "Install the DataForSEO extension for a scoreable profile. Run `/seo backlinks setup`"
 
 When only CC is available, cap maximum score at 70/100.
 A numeric score with fewer than 4 data sources is **misleading** — it implies poor health when
@@ -192,11 +179,11 @@ the reality is we simply lack data.
 
 | Section | Status | Score | Data Source |
 |---------|--------|-------|-------------|
-| Profile Overview | pass/warn/fail | XX/100 | Moz (0.85) |
-| Anchor Distribution | pass/warn/fail | XX/100 | Moz (0.85) |
+| Profile Overview | pass/warn/fail | XX/100 | DataForSEO (1.0) |
+| Anchor Distribution | pass/warn/fail | XX/100 | Bing (0.70) |
 | Referring Domain Quality | pass/warn/fail | XX/100 | CC (0.50) |
-| Toxic Links | pass/warn/fail | XX/100 | Moz Spam (0.85) |
-| Top Pages | info | N/A | Moz (0.85) |
+| Toxic Links | pass/warn/fail | XX/100 | DataForSEO (1.0) |
+| Top Pages | info | N/A | DataForSEO (1.0) |
 | Link Velocity | pass/warn/fail | XX/100 | DataForSEO only |
 
 ### Critical Issues (fix immediately)
@@ -209,7 +196,6 @@ the reality is we simply lack data.
 | Error | Cause | Resolution |
 |-------|-------|-----------|
 | No sources configured | No API keys, no DataForSEO | Run `/seo backlinks setup` |
-| Moz rate limit | Free tier: 1 req/10s | Wait 10 seconds, retry. Built into script. |
 | Bing site not verified | Site not verified in Bing | Verify at https://www.bing.com/webmasters |
 | CC download timeout | Large graph file, slow connection | Use `--timeout 180` flag |
 | DataForSEO unavailable | Extension not installed | Run `./extensions/dataforseo/install.sh` |
@@ -217,11 +203,10 @@ the reality is we simply lack data.
 
 **Fallback cascade:**
 1. DataForSEO available? → Use as primary (confidence: 1.0)
-2. Moz configured? → Use for DA/PA/spam/anchors (confidence: 0.85)
-3. Bing configured? → Use for links/competitor comparison (confidence: 0.70)
-4. Always: Common Crawl for domain-level metrics (confidence: 0.50)
-5. Always: Verification crawler for known link checks (confidence: 0.95)
-6. Nothing works? → "Run `/seo backlinks setup` to configure free APIs"
+2. Bing configured? → Use for links/competitor comparison (confidence: 0.70)
+3. Always: Common Crawl for domain-level metrics (confidence: 0.50)
+4. Always: Verification crawler for known link checks (confidence: 0.95)
+5. Nothing works? → "Run `/seo backlinks setup` to configure free APIs"
 
 ## Pre-Delivery Review (MANDATORY)
 

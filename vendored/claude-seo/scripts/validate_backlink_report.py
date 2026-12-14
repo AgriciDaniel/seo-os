@@ -14,7 +14,6 @@ Input: JSON file with backlink analysis data containing keys:
   - cc_data: Common Crawl results
   - verify_data: Verification crawler results
   - parsed_data: Homepage parse_html results
-  - moz_data: Moz API results (optional)
   - bing_data: Bing Webmaster results (optional)
 """
 
@@ -241,7 +240,7 @@ def validate_report(report_data: dict) -> dict:
 
     Args:
         report_data: Dictionary with keys: cc_data, verify_data, parsed_data,
-                     moz_data (optional), bing_data (optional), scoring_factors (optional)
+                     bing_data (optional), scoring_factors (optional)
 
     Returns:
         Validation result with status, issues list, and pass/fail per category.

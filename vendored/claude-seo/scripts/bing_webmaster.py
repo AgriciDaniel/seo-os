@@ -218,7 +218,7 @@ def get_link_counts(site_url: str, api_key: str) -> dict:
             "site_url": site_url,
             "total_links_sample": link_count,
             "traffic_info": raw,
-            "note": "Link counts are sampled from Bing's index. For comprehensive data, use Moz API or DataForSEO.",
+            "note": "Link counts are sampled from Bing's index. For comprehensive data, use DataForSEO.",
         }
 
     return result
