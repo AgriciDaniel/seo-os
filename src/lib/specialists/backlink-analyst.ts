@@ -150,7 +150,7 @@ const backlinkAnalyst: Specialist<Input> = {
   id: "backlink-analyst",
   name: "Backlink Analyst",
   description:
-    "Audits backlink profile via DataForSEO/Moz/Bing with graceful degradation; covers DA, anchors, and toxic signals.",
+    "Audits backlink profile via DataForSEO/Bing with graceful degradation; covers domain rank, anchors, and toxic signals.",
   desk: "desk.backlink-analyst",
   inputSchema: InputSchema,
   async execute(ctx) {

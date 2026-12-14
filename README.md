@@ -255,7 +255,7 @@ Conventions live in [`AGENTS.md`](AGENTS.md). Contribution loop lives in [`CONTR
 | Manual audit (you + spreadsheets) | Full control, no monthly bill | Parallel execution, persistent brain, 4x cadence on the same team capacity |
 | Boutique SEO agency ($3-15k/mo) | Strategic interpretation | The strategic interpretation, just running on your laptop with traceable evidence |
 | Screaming Frog | Excellent on-page crawl data | A brain that remembers across sweeps, plus 24 other specialists |
-| Ahrefs Site Audit | Polished UI, big database | Local-first, your API keys, no monthly seat fee |
+| Hosted SEO suites (seat-based) | Hosted crawl and link data | Local-first, your API keys, no monthly seat fee |
 | ChatGPT Custom GPT for SEO | Fast first-pass advice | Real Google API integrations, falsifiable claims, evidence files |
 | Surfer / Clearscope | Content-side scoring | Content scoring plus the technical + GEO + local + e-commerce phases |
 

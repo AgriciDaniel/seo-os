@@ -1,7 +1,7 @@
 /**
  * Graceful-degradation helper for specialists that need external integrations.
  *
- * Every specialist that requires DataForSEO / Google / Moz / etc. calls
+ * Every specialist that requires DataForSEO / Google / Bing / etc. calls
  * `requireIntegrations([...])` at the top of its `execute()`. If anything is
  * missing, it throws a single human-readable error naming the env vars and
  * pointing at /setup. The orchestrator surfaces the error as a job failure
