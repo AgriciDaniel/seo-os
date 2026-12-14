@@ -75,7 +75,7 @@ These close the gaps observed on 2026-05-13. Without them, every new client vaul
   | `niche` | strategy framework, seasonal playbook | `AI SEO toolkit` |
   | `owner` / `author_byline` | E-E-A-T author signals | `AGRICI DANIEL` |
   | `monetization_model` | overlay selection | `open-source` / `saas` / `affiliate` |
-  | `primary_competitors[]` (3–5) | competitors entity, competitor-pages | `Ahrefs, Semrush, SurferSEO` |
+  | `primary_competitors[]` (3 to 5) | competitors entity, competitor-pages | `Competitor A, Competitor B, Competitor C` |
   | `target_persona` (1–2 lines) | sxo + content | `SEO practitioners adopting Claude Code` |
   | `locale` + `timezone` | hreflang, date stamping | `en-US, America/Los_Angeles` |
   | `measurement_access[]` (checkboxes) | integration gating | `GSC ✓, GA4 ✓, DataForSEO ✗` |

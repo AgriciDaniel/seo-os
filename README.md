@@ -257,7 +257,7 @@ Conventions live in [`AGENTS.md`](AGENTS.md). Contribution loop lives in [`CONTR
 | Screaming Frog | Excellent on-page crawl data | A brain that remembers across sweeps, plus 24 other specialists |
 | Hosted SEO suites (seat-based) | Hosted crawl and link data | Local-first, your API keys, no monthly seat fee |
 | ChatGPT Custom GPT for SEO | Fast first-pass advice | Real Google API integrations, falsifiable claims, evidence files |
-| Surfer / Clearscope | Content-side scoring | Content scoring plus the technical + GEO + local + e-commerce phases |
+| Content optimization tools | Content-side scoring | Content scoring plus the technical + GEO + local + e-commerce phases |
 
 The promise is not "replace your agency." It is: give every operator a 25-specialist parallel staff who remember what they did yesterday and tell you what to do tomorrow.
 
