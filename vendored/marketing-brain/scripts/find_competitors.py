@@ -38,7 +38,7 @@ Outputs
 
 Cost
 ----
-1 call per seed keyword. SERP regular ~$0.0006 each. With 5 seeds: ~$0.003.
+Google Organic Live at depth 20 costs $0.004 per seed, $0.006 from 2026-12-21.
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -215,7 +215,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[find_competitors] Re-run with --seed-keywords '{','.join(seeds)}' to override.", file=sys.stderr)
 
     if args.dry_run:
-        estimated = len(seeds) * 0.0006
+        pages = max(1, (args.depth + 9) // 10)
+        extra_page = datetime.now(timezone.utc).date() >= date(2026, 12, 21)
+        estimated = len(seeds) * (pages + extra_page) * 0.002
         print("DRY RUN: no DataForSEO calls made")
         print(f"Endpoint: {ENDPOINT}")
         print(f"Site: {args.site}")

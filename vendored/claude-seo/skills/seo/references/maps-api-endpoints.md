@@ -11,7 +11,7 @@
 ## Authentication & Limits
 
 - HTTP Basic Auth (login:password)
-- Rate limit: **2,000 API calls/minute** across all endpoints
+- Rate limit: **10,000 API calls/minute** overall. Endpoint limits also apply.
 - Each POST supports up to **100 tasks** in a single request
 - Minimum deposit: $50. $1 free trial credit. Credits never expire.
 
