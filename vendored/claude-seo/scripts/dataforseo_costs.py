@@ -28,7 +28,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 try:
@@ -47,7 +47,7 @@ LEDGER_FILE = CONFIG_DIR / "dataforseo-ledger.json"
 COST_TABLE = {
     # SERP
     "serp_organic_live_advanced": 0.002,
-    "serp_organic_live_regular": 0.001,
+    "serp_organic_live_regular": 0.002,
     "serp_google_images_live_advanced": 0.002,
     "serp_google_images_live_regular": 0.001,
     "serp_youtube_organic_live_advanced": 0.002,
@@ -191,11 +191,19 @@ def _today_spend(ledger):
     )
 
 
+def _unit_cost(endpoint, as_of=None):
+    # This table assumes one page. Google Organic adds one page per task.
+    if endpoint in ("serp_organic_live_regular", "serp_organic_live_advanced"):
+        if (as_of or datetime.now(timezone.utc).date()) >= date(2026, 12, 21):
+            return 0.004
+    return COST_TABLE.get(endpoint)
+
+
 def cmd_estimate(args):
     """Estimate cost for an API call."""
     endpoint = args.endpoint
     count = args.count or 1
-    unit_cost = COST_TABLE.get(endpoint)
+    unit_cost = _unit_cost(endpoint)
 
     if unit_cost is None:
         # Try fuzzy match
@@ -233,7 +241,7 @@ def cmd_check(args):
     ledger = _load_ledger()
     endpoint = args.endpoint
     count = args.count or 1
-    unit_cost = COST_TABLE.get(endpoint)
+    unit_cost = _unit_cost(endpoint)
     if unit_cost is None:
         result = {
             "status": "needs_approval",

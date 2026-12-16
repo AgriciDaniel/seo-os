@@ -27,7 +27,7 @@ Outputs
 
 Cost
 ----
-SERP regular ~$0.0006/call. 100 keywords ~ $0.06.
+Google Organic Live at depth 10 costs $0.002 per keyword, $0.004 from 2026-12-21.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -241,7 +241,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.dry_run:
-        estimated = len(keywords) * 0.0006
+        unit_cost = 0.004 if datetime.now(timezone.utc).date() >= date(2026, 12, 21) else 0.002
+        estimated = len(keywords) * unit_cost
         print("DRY RUN: no DataForSEO calls made")
         print(f"Endpoint: {ENDPOINT}")
         print(f"Keyword seeds: {len(keywords)}")
